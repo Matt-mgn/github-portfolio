@@ -156,14 +156,21 @@
     .experience-company { margin: 5px 0 0; color: #b84300; font-size: .82rem; }
     .experience-description { margin: 9px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
 
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
-    .about-copy { max-width: 520px; color: #5c7180; font-size: .94rem; line-height: 1.85; }
+    .about-copy { max-width: 800px; color: #5c7180; font-size: .94rem; line-height: 1.85; }
     .about-copy p { margin: 15px 0 0; }
     .about-copy strong { color: var(--text); font-weight: 550; }
-    .skills-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: #fffaf7; }
-    .skills-panel h3 { margin: 0 0 18px; font-size: .9rem; font-weight: 600; }
-    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill { padding: 8px 11px; border-radius: 6px; background: #fff0e6; color: #6f3a1c; font: .72rem var(--mono); }
+    .skill-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .skill { display: flex; min-height: 150px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 1px solid #f4e3d8; border-radius: 9px; background: var(--surface); color: #6f3a1c; font: 500 .78rem var(--mono); text-align: center; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .skill:hover { transform: translateY(-3px); border-color: #f1b18b; box-shadow: 0 10px 24px rgba(116, 61, 26, .07); }
+    .skill img { width: 76px; height: 76px; object-fit: contain; }
+    .skill img[src$="sqlite.svg"] { transform: scale(2.7); }
+    .courses-panel { margin-top: 40px; padding: 25px; border: 1px solid #f4e3d8; border-radius: 10px; background: #fff4ed; }
+    .courses-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+    .courses-heading h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+    .courses-heading p { margin: 0; color: #718696; font-size: .78rem; }
+    .course-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .course-list li { padding: 16px; border: 1px solid #f1dfd5; border-radius: 7px; background: #fff; color: #35566d; font-size: .84rem; line-height: 1.6; }
+    .skills-note { margin: 15px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.7; }
     .skills-note { margin: 18px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.7; }
 
     .contact-section { padding-block: 88px 96px; border-top: 1px solid var(--line); }
@@ -196,7 +203,7 @@
     @media (max-width: 760px) {
       .hero { min-height: auto; grid-template-columns: 1fr; gap: 48px; padding-block: 78px 80px; }
       .focus-card { max-width: 400px; }
-      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .skill-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .experience-item { grid-template-columns: 150px 1fr; gap: 20px; }
       .section { padding-block: 72px; }
       .contact-box { align-items: flex-start; flex-direction: column; padding: 30px; }
@@ -210,6 +217,11 @@
       h1 { font-size: clamp(3.15rem, 15vw, 5rem); }
       .section-heading { align-items: flex-start; flex-direction: column; }
       .project-grid { grid-template-columns: 1fr; }
+      .skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .skill { min-height: 132px; }
+      .skill img { width: 68px; height: 68px; }
+      .courses-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .course-list { grid-template-columns: 1fr; }
       .experience-item { grid-template-columns: 1fr; gap: 7px; }
       .project-card { min-height: 230px; }
       .contact-actions { flex-wrap: wrap; }
@@ -230,6 +242,7 @@
       </a>
       <div class="nav-links">
         <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
@@ -240,10 +253,9 @@
   <main>
     <section class="hero wrap" id="home">
       <div class="hero-copy">
-        <div class="availability"><span class="status-dot" aria-hidden="true"></span> Fourth-year student · UPEI</div>
-        <p class="eyebrow">Computer science · Business · Teamwork</p>
+        <div class="availability"><span class="status-dot" aria-hidden="true"></span> Fourth-year Computer Science student · UPEI</div>
         <h1>Matthew<br>Magnan<span>.</span></h1>
-        <p class="hero-description">I'm a fourth-year Computer Science major at UPEI, with the requirements for a Business Administration minor completed. I enjoy learning new tools and bringing a practical, detail-oriented approach to a team.</p>
+        <p class="hero-description">I enjoy solving problems and building practical programming skills through coursework and independent learning. I am adaptable and committed to continuous growth and am seeking an entry-level technical or programming role where I can contribute and learn.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">Explore my work <span class="arrow" aria-hidden="true">↓</span></a>
           <a class="button button-secondary" href="#contact">Let's connect <span class="arrow" aria-hidden="true">↗</span></a>
@@ -266,7 +278,7 @@
       <div class="wrap">
         <div class="section-heading" data-reveal>
           <div>
-            <p class="eyebrow">Selected work / 01—04</p>
+            <p class="eyebrow">Selected work / 01</p>
             <h2>Things I've built.</h2>
           </div>
           <p class="section-note">A few things I've been building, exploring, and learning from.</p>
@@ -300,11 +312,45 @@
       </div>
     </section>
 
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Languages & tools / 02</p>
+            <h2>Coding languages I know.</h2>
+          </div>
+          <p class="section-note">Programming languages, web technologies, and database tools I've worked with.</p>
+        </div>
+        <div class="skill-list" aria-label="Programming languages and technologies">
+          <div class="skill"><img src="images/java.png" alt="" width="76" height="76" loading="lazy"><span>Java</span></div>
+          <div class="skill"><img src="images/python.png" alt="" width="76" height="76" loading="lazy"><span>Python</span></div>
+          <div class="skill"><img src="images/c.png" alt="" width="76" height="76" loading="lazy"><span>C</span></div>
+          <div class="skill"><img src="images/linux_shell.png" alt="" width="76" height="76" loading="lazy"><span>Linux Shell</span></div>
+          <div class="skill"><img src="images/html.webp" alt="" width="76" height="76" loading="lazy"><span>HTML</span></div>
+          <div class="skill"><img src="images/css.svg" alt="" width="76" height="76" loading="lazy"><span>CSS</span></div>
+          <div class="skill"><img src="images/javascript.png" alt="" width="76" height="76" loading="lazy"><span>JavaScript</span></div>
+          <div class="skill"><img src="images/sql.png" alt="" width="76" height="76" loading="lazy"><span>SQL</span></div>
+          <div class="skill"><img src="images/sqlite.svg" alt="" width="76" height="76" loading="lazy"><span>SQLite</span></div>
+        </div>
+        <div class="courses-panel" data-reveal>
+          <div class="courses-heading">
+            <h3>Online courses</h3>
+            <p>Completed through independent study</p>
+          </div>
+          <ul class="course-list">
+            <li>Harvard CS50's Introduction to Databases with SQL</li>
+            <li>Harvard CS50's Artificial Intelligence with Python</li>
+          </ul>
+          <p class="skills-note">Course results: 87% in Computer Science III (Java) and 85% in Programming Practices (C, Linux Shell). Web Development & Programming is in progress.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="experience">
       <div class="wrap">
         <div class="section-heading" data-reveal>
           <div>
-            <p class="eyebrow">Work experience / 02</p>
+            <p class="eyebrow">Work experience / 03</p>
             <h2>Experience beyond the classroom.</h2>
           </div>
           <p class="section-note">Hands-on roles in inventory, construction, and residential renovation.</p>
@@ -339,31 +385,12 @@
     </section>
 
     <section class="section" id="about">
-      <div class="wrap about-grid">
-        <div data-reveal>
-          <p class="eyebrow">A little about me / 03</p>
+      <div class="wrap">
+        <div class="about-copy" data-reveal>
+          <p class="eyebrow">A little about me / 04</p>
           <h2>Driven to learn.<br>Ready to contribute.</h2>
-          <div class="about-copy">
-            <p>I'm a fourth-year Computer Science major at the <strong>University of Prince Edward Island</strong>, and have completed the requirements for a minor in Business Administration, with an 82% average in relevant business courses.</p>
-            <p>Balancing university with the UPEI men's basketball team has strengthened my <strong>time management, teamwork, and commitment</strong> to doing good work.</p>
-            <p>Before UPEI, I graduated from Oak Bay High with honours and a 95% average, earned a Double-Dogwood Certificate, and co-led my team to back-to-back first-place provincial rankings.</p>
-            <p>I'm a native English speaker and fluent in Japanese and French.</p>
-          </div>
-        </div>
-        <div class="skills-panel" data-reveal>
-          <h3>Technical skills</h3>
-          <div class="skill-list">
-            <span class="skill">Java</span>
-            <span class="skill">Python</span>
-            <span class="skill">C</span>
-            <span class="skill">Linux Shell</span>
-            <span class="skill">HTML</span>
-            <span class="skill">CSS</span>
-            <span class="skill">JavaScript</span>
-            <span class="skill">SQL</span>
-            <span class="skill">SQLite</span>
-          </div>
-          <p class="skills-note">Course highlights: 87% in Computer Science III (Java) and 85% in Programming Practices (C, Linux Shell). Web Development & Programming is in progress. Independent study includes Harvard CS50 courses in SQL and AI with Python.</p>
+          <p>My business coursework in operations management, management science, accounting, human resources, organizational behaviour, and marketing averaged <strong>82%.</strong></p>
+          <p>I graduated from Oak Bay High with honours and a 95% average, earned a Double-Dogwood Certificate, and co-led the senior boys' team to back-to-back first-place provincial rankings.</p>
         </div>
       </div>
     </section>
@@ -372,7 +399,7 @@
       <div class="wrap">
         <div class="contact-box" data-reveal>
           <div>
-            <p class="eyebrow">Have something in mind? / 04</p>
+            <p class="eyebrow">Have something in mind? / 05</p>
             <h2>Let's make a connection.</h2>
             <p>Interested in my work or have an opportunity to share? I'd love to hear from you.</p>
           </div>
