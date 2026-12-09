@@ -23,7 +23,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html { scroll-behavior: auto; scroll-padding-top: 88px; }
     body {
       margin: 0;
       background:
@@ -70,14 +70,6 @@
     .nav-links { display: flex; align-items: center; gap: 30px; color: #52697a; font-size: .82rem; }
     .nav-links a { transition: color .2s ease; }
     .nav-links a:hover, .nav-links a:focus-visible { color: #b84300; }
-    .nav-contact {
-      padding: 10px 14px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      color: #28485e !important;
-    }
-    .nav-contact:hover { border-color: #f1a77b; }
-
     .hero {
       min-height: 540px;
       display: grid;
@@ -149,29 +141,47 @@
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
     .tag { padding: 5px 8px; border: 1px solid #f4e3d8; border-radius: 5px; background: #fff9f5; color: #587080; font: .67rem var(--mono); }
 
-    .experience-list { border-top: 1px solid var(--line); }
-    .experience-item { display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .experience-list { position: relative; border-top: 1px solid var(--line); }
+    .experience-list::before { position: absolute; top: 0; bottom: 0; left: 5px; width: 2px; background: #f4d0bc; content: ""; }
+    .experience-item { position: relative; display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 23px 0 23px 24px; border-bottom: 1px solid var(--line); }
+    .experience-item::before { position: absolute; top: 29px; left: 0; width: 12px; height: 12px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg); content: ""; }
     .experience-date { color: #718696; font: .72rem/1.6 var(--mono); }
     .experience-item h3 { margin: 0; font-size: 1rem; font-weight: 600; }
     .experience-company { margin: 5px 0 0; color: #b84300; font-size: .82rem; }
-    .experience-description { margin: 9px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+    .experience-highlights { display: grid; gap: 5px; margin: 9px 0 0; padding-left: 18px; color: var(--muted); font-size: .85rem; line-height: 1.6; }
+    .experience-highlights li::marker { color: #b84300; }
+    .experience-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .experience-skill { padding: 4px 8px; border: 1px solid #f1dfd5; border-radius: 5px; background: #fff; color: #587080; font: .66rem var(--mono); }
 
-    .about-copy { max-width: 800px; color: #5c7180; font-size: .94rem; line-height: 1.85; }
+    .about-layout { display: block; }
+    .about-copy { color: #5c7180; font-size: .94rem; line-height: 1.85; }
+    .about-copy h2 { color: #000; }
     .about-copy p { margin: 15px 0 0; }
     .about-copy strong { color: var(--text); font-weight: 550; }
+    .about-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, .75fr); align-items: center; gap: 32px; margin-top: 15px; }
+    .about-body-copy p:first-child { margin-top: 0; }
+    .award-card { width: 100%; max-width: 380px; justify-self: center; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 16px 40px rgba(116, 61, 26, .08); }
+    .award-card img { display: block; width: 100%; height: auto; border-radius: 7px; }
+    .award-card figcaption { padding: 11px 6px 2px; color: #587080; font-size: .75rem; text-align: center; }
     .skill-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
     .skill { display: flex; min-height: 150px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 1px solid #f4e3d8; border-radius: 9px; background: var(--surface); color: #6f3a1c; font: 500 .78rem var(--mono); text-align: center; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
     .skill:hover { transform: translateY(-3px); border-color: #f1b18b; box-shadow: 0 10px 24px rgba(116, 61, 26, .07); }
     .skill img { width: 76px; height: 76px; object-fit: contain; }
-    .skill img[src$="sqlite.svg"] { transform: scale(2.7); }
+    .skill img[src$="sqlite.svg"] { width: 80px; height: 80px; }
     .courses-panel { margin-top: 40px; padding: 25px; border: 1px solid #f4e3d8; border-radius: 10px; background: #fff4ed; }
-    .courses-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
     .courses-heading h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
-    .courses-heading p { margin: 0; color: #718696; font-size: .78rem; }
     .course-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
-    .course-list li { padding: 16px; border: 1px solid #f1dfd5; border-radius: 7px; background: #fff; color: #35566d; font-size: .84rem; line-height: 1.6; }
+    .course-card { display: flex; min-width: 0; overflow: hidden; border: 1px solid #f1dfd5; border-radius: 7px; background: #fff; }
+    .course-thumbnail { position: relative; display: block; flex: 0 0 42%; min-height: 138px; overflow: hidden; background: #e8f1f7; }
+    .course-thumbnail img { display: block; width: 100%; height: 100%; min-height: 138px; object-fit: cover; transition: transform .25s ease; }
+    .course-thumbnail:hover img { transform: scale(1.05); }
+    .course-play { position: absolute; top: 50%; left: 50%; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: rgba(24, 48, 68, .88); color: #fff; font-size: .85rem; transform: translate(-50%, -50%); }
+    .course-details { display: flex; min-width: 0; flex: 1; flex-direction: column; justify-content: center; gap: 8px; padding: 15px; }
+    .course-provider { margin: 0; color: #b84300; font: 600 .65rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .course-title { margin: 0; font-size: .88rem; font-weight: 600; line-height: 1.5; }
+    .course-title a:hover, .course-watch:hover { color: #b84300; }
+    .course-watch { align-self: flex-start; color: #587080; font-size: .72rem; font-weight: 600; }
     .skills-note { margin: 15px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.7; }
-    .skills-note { margin: 18px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.7; }
 
     .contact-section { padding-block: 88px 96px; border-top: 1px solid var(--line); }
     .contact-box {
@@ -208,11 +218,15 @@
       .section { padding-block: 72px; }
       .contact-box { align-items: flex-start; flex-direction: column; padding: 30px; }
     }
+    @media (max-width: 680px) {
+      .about-body { grid-template-columns: 1fr; gap: 30px; }
+      .award-card { max-width: 300px; margin-top: 16px; }
+    }
     @media (max-width: 560px) {
       .wrap { width: min(var(--width), calc(100% - 36px)); }
       .nav { min-height: 64px; }
       .nav-links { gap: 16px; font-size: .75rem; }
-      .nav-links a:not(.nav-contact) { display: none; }
+      .nav-links a:not([href="#contact"]) { display: none; }
       .hero { padding-block: 68px 70px; }
       h1 { font-size: clamp(3.15rem, 15vw, 5rem); }
       .section-heading { align-items: flex-start; flex-direction: column; }
@@ -220,8 +234,10 @@
       .skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .skill { min-height: 132px; }
       .skill img { width: 68px; height: 68px; }
-      .courses-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .skill img[src$="sqlite.svg"] { width: 70px; height: 70px; }
       .course-list { grid-template-columns: 1fr; }
+      .course-thumbnail { flex-basis: 38%; min-height: 120px; }
+      .course-thumbnail img { min-height: 120px; }
       .experience-item { grid-template-columns: 1fr; gap: 7px; }
       .project-card { min-height: 230px; }
       .contact-actions { flex-wrap: wrap; }
@@ -245,7 +261,7 @@
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
-        <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        <a href="#contact">Get in touch</a>
       </div>
     </nav>
   </header>
@@ -268,7 +284,7 @@
         </div>
         <div class="focus-list">
           <div class="focus-item"><span aria-hidden="true">01</span><span>85% academic average · Fall 2025</span></div>
-          <div class="focus-item"><span aria-hidden="true">02</span><span>UPEI Men's Basketball</span></div>
+          <div class="focus-item"><span aria-hidden="true">02</span><span>UPEI men's basketball player</span></div>
           <div class="focus-item"><span aria-hidden="true">03</span><span>English · Japanese · French</span></div>
         </div>
       </div>
@@ -278,10 +294,9 @@
       <div class="wrap">
         <div class="section-heading" data-reveal>
           <div>
-            <p class="eyebrow">Selected work / 01</p>
+            <p class="eyebrow">My projects / 01</p>
             <h2>Things I've built.</h2>
           </div>
-          <p class="section-note">A few things I've been building, exploring, and learning from.</p>
         </div>
         <div class="project-grid">
           <article class="project-card" data-reveal>
@@ -319,7 +334,6 @@
             <p class="eyebrow">Languages & tools / 02</p>
             <h2>Coding languages I know.</h2>
           </div>
-          <p class="section-note">Programming languages, web technologies, and database tools I've worked with.</p>
         </div>
         <div class="skill-list" aria-label="Programming languages and technologies">
           <div class="skill"><img src="images/java.png" alt="" width="76" height="76" loading="lazy"><span>Java</span></div>
@@ -331,17 +345,36 @@
           <div class="skill"><img src="images/javascript.png" alt="" width="76" height="76" loading="lazy"><span>JavaScript</span></div>
           <div class="skill"><img src="images/sql.png" alt="" width="76" height="76" loading="lazy"><span>SQL</span></div>
           <div class="skill"><img src="images/sqlite.svg" alt="" width="76" height="76" loading="lazy"><span>SQLite</span></div>
+          <div class="skill"><img src="images/excel.webp" alt="" width="76" height="76" loading="lazy"><span>Microsoft Excel</span></div>
         </div>
         <div class="courses-panel" data-reveal>
           <div class="courses-heading">
-            <h3>Online courses</h3>
-            <p>Completed through independent study</p>
+            <h3>Online courses completed independently</h3>
           </div>
           <ul class="course-list">
-            <li>Harvard CS50's Introduction to Databases with SQL</li>
-            <li>Harvard CS50's Artificial Intelligence with Python</li>
+            <li class="course-card">
+              <a class="course-thumbnail" href="https://www.youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0" target="_blank" rel="noopener noreferrer" aria-label="Watch the CS50 SQL playlist on YouTube">
+                <img src="https://img.youtube.com/vi/wdzA1Z8tKek/hqdefault.jpg" alt="" loading="lazy">
+                <span class="course-play" aria-hidden="true">▶</span>
+              </a>
+              <div class="course-details">
+                <p class="course-provider">Harvard CS50</p>
+                <h4 class="course-title"><a href="https://www.youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0" target="_blank" rel="noopener noreferrer">Introduction to Databases with SQL</a></h4>
+                <a class="course-watch" href="https://www.youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>
+              </div>
+            </li>
+            <li class="course-card">
+              <a class="course-thumbnail" href="https://www.youtube.com/playlist?list=PLhQjrBD2T381PopUTYtMSstgk-hsTGkVm" target="_blank" rel="noopener noreferrer" aria-label="Watch the CS50 AI playlist on YouTube">
+                <img src="https://img.youtube.com/vi/_Kv4OFblJBU/hqdefault.jpg" alt="" loading="lazy">
+                <span class="course-play" aria-hidden="true">▶</span>
+              </a>
+              <div class="course-details">
+                <p class="course-provider">Harvard CS50</p>
+                <h4 class="course-title"><a href="https://www.youtube.com/playlist?list=PLhQjrBD2T381PopUTYtMSstgk-hsTGkVm" target="_blank" rel="noopener noreferrer">Artificial Intelligence with Python</a></h4>
+                <a class="course-watch" href="https://www.youtube.com/playlist?list=PLhQjrBD2T381PopUTYtMSstgk-hsTGkVm" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>
+              </div>
+            </li>
           </ul>
-          <p class="skills-note">Course results: 87% in Computer Science III (Java) and 85% in Programming Practices (C, Linux Shell). Web Development & Programming is in progress.</p>
         </div>
       </div>
     </section>
@@ -353,7 +386,6 @@
             <p class="eyebrow">Work experience / 03</p>
             <h2>Experience beyond the classroom.</h2>
           </div>
-          <p class="section-note">Hands-on roles in inventory, construction, and residential renovation.</p>
         </div>
         <div class="experience-list">
           <article class="experience-item" data-reveal>
@@ -361,23 +393,54 @@
             <div>
               <h3>Lot Operations & Inventory Management Assistant</h3>
               <p class="experience-company">Volkswagen</p>
-              <p class="experience-description">Maintained and updated vehicle and client databases.</p>
+              <ul class="experience-highlights">
+                <li>Tracked and organized a fleet of 150+ cars using Excel and internal software, and kept inventory records accurate by fixing discrepancies.</li>
+                <li>Coordinated client information across internal systems and standardized communication between departments.</li>
+              </ul>
+              <div class="experience-skills" aria-label="Skills">
+                <span class="experience-skill">Inventory Management</span>
+                <span class="experience-skill">Creative Problem Solving</span>
+                <span class="experience-skill">Microsoft Excel</span>
+                <span class="experience-skill">Client Relations</span>
+                <span class="experience-skill">Client Expectations Management</span>
+              </div>
             </div>
           </article>
           <article class="experience-item" data-reveal>
-            <div class="experience-date">May – Aug 2024<br>Victoria, BC</div>
+            <div class="experience-date">May – Aug 2026<br>Charlottetown, PEI</div>
             <div>
-              <h3>Timber Framer</h3>
-              <p class="experience-company">Rumpel Construction</p>
-              <p class="experience-description">Assisted with construction duties on a large-scale high-rise project.</p>
+              <h3>Bartender / Server</h3>
+              <p class="experience-company">Cork &amp; Cast</p>
+              <ul class="experience-highlights">
+                <li>Handled multiple tables and bar orders at once in a fast-paced, high-volume environment, working closely with kitchen staff during peak hours.</li>
+                <li>Processed orders and payments through the POS system, tracked inventory and balanced the cash at the end of each shift.</li>
+              </ul>
+              <div class="experience-skills" aria-label="Skills">
+                <span class="experience-skill">Customer Service</span>
+                <span class="experience-skill">Conflict Resolution</span>
+                <span class="experience-skill">Communication</span>
+                <span class="experience-skill">Relationship Building</span>
+              </div>
             </div>
           </article>
           <article class="experience-item" data-reveal>
             <div class="experience-date">May 2023 – Aug 2025<br>Victoria, BC</div>
             <div>
-              <h3>Residential Carpenter's Assistant</h3>
+              <h3>Carpenter</h3>
               <p class="experience-company">Deluxe Property Services</p>
-              <p class="experience-description">Assisted with renovation projects in residential complexes.</p>
+              <ul class="experience-highlights">
+                <li>Did carpentry and maintenance in apartment units, including installing, repairing and finishing baseboards, doors, walls, floors, ceilings and bathrooms.</li>
+                <li>Worked in small teams of 1–4 to finish renovation projects on time and to spec, keeping quality high in occupied units.</li>
+              </ul>
+              <div class="experience-skills" aria-label="Skills">
+                <span class="experience-skill">Carpentry</span>
+                <span class="experience-skill">Renovation</span>
+                <span class="experience-skill">Teamwork</span>
+                <span class="experience-skill">Real-time Problem Solving</span>
+                <span class="experience-skill">Attention to Detail</span>
+                <span class="experience-skill">Time Management</span>
+                <span class="experience-skill">Reliability and Accountability</span>
+              </div>
             </div>
           </article>
         </div>
@@ -385,12 +448,22 @@
     </section>
 
     <section class="section" id="about">
-      <div class="wrap">
-        <div class="about-copy" data-reveal>
-          <p class="eyebrow">A little about me / 04</p>
-          <h2>Driven to learn.<br>Ready to contribute.</h2>
-          <p>My business coursework in operations management, management science, accounting, human resources, organizational behaviour, and marketing averaged <strong>82%.</strong></p>
-          <p>I graduated from Oak Bay High with honours and a 95% average, earned a Double-Dogwood Certificate, and co-led the senior boys' team to back-to-back first-place provincial rankings.</p>
+      <div class="wrap about-layout">
+        <div class="about-copy">
+          <div data-reveal>
+            <p class="eyebrow">A little about me / 04</p>
+            <h2>Driven to learn. Ready to contribute.</h2>
+          </div>
+          <div class="about-body" data-reveal>
+            <div class="about-body-copy">
+              <p>I was born and raised in Victoria, British Columbia, and I'm now in my fourth year of Computer Science at UPEI, where I've also completed a minor in Business Administration. I earned an 85% average in the Fall 2025 semester, which was one of my most computer science-heavy terms. I was also honoured to be named an Academic All-Canadian, an award for keeping high grades while competing at the varsity level.</p>
+              <p>I grew up playing basketball my whole life, and now play on the UPEI Men's Basketball team. Over time, this has naturally improved my time management, teamwork, and communication skills. Before UPEI, I graduated from Oak Bay Secondary School with a 95% average and helped lead our senior team to back-to-back first-place provincial rankings. I'm fluent in English, Japanese and French, and I'm always looking for chances to keep learning.</p>
+            </div>
+            <figure class="award-card">
+              <img src="images/all_canadian.jpeg" alt="U SPORTS Academic All-Canadian certificate and congratulatory letter for Matthew Magnan, 2025–26" loading="lazy">
+              <figcaption>U SPORTS Academic All-Canadian · 2025–26</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -399,13 +472,14 @@
       <div class="wrap">
         <div class="contact-box" data-reveal>
           <div>
-            <p class="eyebrow">Have something in mind? / 05</p>
-            <h2>Let's make a connection.</h2>
+            <p class="eyebrow">Get in touch / 05</p>
+            <h2>Let's connect!</h2>
             <p>Interested in my work or have an opportunity to share? I'd love to hear from you.</p>
           </div>
           <div class="contact-actions">
             <a class="button button-primary" href="mailto:matthew.magnan.05@gmail.com">Email me <span class="arrow" aria-hidden="true">↗</span></a>
             <a class="button button-secondary" href="https://github.com/Matt-mgn" target="_blank" rel="noreferrer">GitHub profile <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://www.linkedin.com/in/matthew-magnan/" target="_blank" rel="noopener noreferrer">LinkedIn profile <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -417,12 +491,66 @@
       <span>© <span id="year"></span> Matthew Magnan</span>
       <div class="footer-links">
         <a href="#home">Back to top ↑</a>
-        <a href="https://github.com/Matt-mgn" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </div>
   </footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let smoothScrollFrame = 0;
+    const cancelSmoothScroll = () => {
+      if (smoothScrollFrame) {
+        cancelAnimationFrame(smoothScrollFrame);
+        smoothScrollFrame = 0;
+      }
+    };
+
+    const scrollToTarget = (target) => {
+      cancelSmoothScroll();
+      const scrollOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - scrollOffset);
+
+      if (reducedMotion.matches) {
+        window.scrollTo(0, targetTop);
+        return;
+      }
+
+      const startY = window.scrollY;
+      const distance = targetTop - startY;
+      const startTime = performance.now();
+      const duration = 900;
+      const animate = (currentTime) => {
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const easedProgress = 0.5 - Math.cos(progress * Math.PI) / 2;
+        window.scrollTo(0, startY + distance * easedProgress);
+
+        if (progress < 1) {
+          smoothScrollFrame = requestAnimationFrame(animate);
+        } else {
+          smoothScrollFrame = 0;
+        }
+      };
+
+      smoothScrollFrame = requestAnimationFrame(animate);
+    };
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        const href = link.getAttribute("href");
+        const target = document.getElementById(decodeURIComponent(href.slice(1)));
+        if (!target) return;
+
+        event.preventDefault();
+        if (window.location.hash !== href) history.pushState(null, "", href);
+        scrollToTarget(target);
+      });
+    });
+
+    window.addEventListener("wheel", cancelSmoothScroll, { passive: true });
+    window.addEventListener("touchstart", cancelSmoothScroll, { passive: true });
 
     const progressBar = document.querySelector(".scroll-progress span");
     const updateScrollProgress = () => {
