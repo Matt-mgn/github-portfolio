@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf7">
+  <meta name="description" content="Matthew Magnan is a fourth-year computer science student at UPEI with experience in operations, inventory management, and construction.">
+  <title>Matthew Magnan — Computer Science Student</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fffaf7;
+      --surface: #ffffff;
+      --surface-raised: #fff0e6;
+      --text: #183044;
+      --muted: #5c7180;
+      --line: #f1dfd5;
+      --accent: #ff6b1a;
+      --accent-ink: #351b0c;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --width: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 70% 8%, rgba(255, 107, 26, .09), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      color: #b84300;
+      font: 500 .75rem/1.5 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .94);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: .92rem; font-weight: 650; letter-spacing: -.02em; }
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid #ffd1b8;
+      border-radius: 9px;
+      color: #b84300;
+      font: 600 .78rem var(--mono);
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #52697a; font-size: .82rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: #b84300; }
+    .nav-contact {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: #28485e !important;
+    }
+    .nav-contact:hover { border-color: #f1a77b; }
+
+    .hero {
+      min-height: 540px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      align-items: center;
+      gap: 64px;
+      padding-block: 92px 100px;
+    }
+    .hero-copy { max-width: 700px; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 25px; color: #52697a; font-size: .78rem; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.6rem); font-weight: 600; line-height: 1; letter-spacing: -.07em; }
+    h1 span { color: #c94b08; }
+    .hero-description { max-width: 560px; margin: 27px 0 0; color: #5c7180; font-size: clamp(1rem, 1.8vw, 1.15rem); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      min-height: 45px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 17px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      font-size: .83rem;
+      font-weight: 650;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: var(--accent-ink); }
+    .button-primary:hover { background: #ff8a4c; }
+    .button-secondary { border-color: var(--line); color: #28485e; }
+    .button-secondary:hover { border-color: #f1a77b; }
+    .arrow { font-size: 1rem; line-height: 1; }
+    .focus-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: 0 16px 40px rgba(116, 61, 26, .08);
+    }
+    .focus-card-top { padding: 20px 22px; background: #fff1e8; }
+    .focus-card-label { margin: 0; color: #b84300; font: 600 .68rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .focus-card h2 { margin: 10px 0 0; font-size: 1.3rem; letter-spacing: -.04em; }
+    .focus-list { display: grid; gap: 15px; padding: 21px 22px; }
+    .focus-item { display: flex; align-items: center; gap: 11px; color: #52697a; font-size: .84rem; }
+    .focus-item span:first-child { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 7px; background: #fff4ed; color: #b84300; font-size: .8rem; }
+
+    .section { padding-block: 92px; border-top: 1px solid var(--line); background: #fffaf7; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    h2 { margin: 9px 0 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 550; letter-spacing: -.055em; }
+    .section-note { max-width: 330px; margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.7; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project-card {
+      position: relative;
+      min-height: 250px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .project-card:hover { transform: translateY(-3px); border-color: #f1b18b; box-shadow: 0 12px 24px rgba(116, 61, 26, .07); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+    .project-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid #f5dccc; border-radius: 9px; background: #fff4ed; color: #b84300; font: .9rem var(--mono); }
+    .project-index { color: #718696; font: .7rem var(--mono); }
+    .project-card h3 { margin: 0 0 9px; font-size: 1.13rem; font-weight: 600; letter-spacing: -.025em; }
+    .project-card p { max-width: 440px; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+    .tag { padding: 5px 8px; border: 1px solid #f4e3d8; border-radius: 5px; background: #fff9f5; color: #587080; font: .67rem var(--mono); }
+
+    .experience-list { border-top: 1px solid var(--line); }
+    .experience-item { display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .experience-date { color: #718696; font: .72rem/1.6 var(--mono); }
+    .experience-item h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+    .experience-company { margin: 5px 0 0; color: #b84300; font-size: .82rem; }
+    .experience-description { margin: 9px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .about-copy { max-width: 520px; color: #5c7180; font-size: .94rem; line-height: 1.85; }
+    .about-copy p { margin: 15px 0 0; }
+    .about-copy strong { color: var(--text); font-weight: 550; }
+    .skills-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: #fffaf7; }
+    .skills-panel h3 { margin: 0 0 18px; font-size: .9rem; font-weight: 600; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill { padding: 8px 11px; border-radius: 6px; background: #fff0e6; color: #6f3a1c; font: .72rem var(--mono); }
+    .skills-note { margin: 18px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.7; }
+
+    .contact-section { padding-block: 88px 96px; border-top: 1px solid var(--line); }
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      padding: 40px;
+      border: 1px solid #f6d8c6;
+      border-radius: 12px;
+      background: #fff4ed;
+    }
+    .contact-box h2 { margin-top: 8px; }
+    .contact-box p { max-width: 490px; margin: 13px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+    .contact-actions { display: flex; flex-shrink: 0; gap: 10px; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #718696; font-size: .73rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: #b84300; }
+
+    .scroll-progress { position: fixed; z-index: 10; inset: 0 0 auto; height: 3px; pointer-events: none; }
+    .scroll-progress span { display: block; width: 100%; height: 100%; background: #ff6b1a; transform: scaleX(0); transform-origin: left; }
+    .js-ready [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+    .js-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    .js-ready .project-card:nth-child(2) { transition-delay: .08s; }
+    .js-ready .project-card:nth-child(3) { transition-delay: .16s; }
+    .js-ready .project-card:nth-child(4) { transition-delay: .24s; }
+
+    @media (max-width: 760px) {
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 48px; padding-block: 78px 80px; }
+      .focus-card { max-width: 400px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .experience-item { grid-template-columns: 150px 1fr; gap: 20px; }
+      .section { padding-block: 72px; }
+      .contact-box { align-items: flex-start; flex-direction: column; padding: 30px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(var(--width), calc(100% - 36px)); }
+      .nav { min-height: 64px; }
+      .nav-links { gap: 16px; font-size: .75rem; }
+      .nav-links a:not(.nav-contact) { display: none; }
+      .hero { padding-block: 68px 70px; }
+      h1 { font-size: clamp(3.15rem, 15vw, 5rem); }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .project-grid { grid-template-columns: 1fr; }
+      .experience-item { grid-template-columns: 1fr; gap: 7px; }
+      .project-card { min-height: 230px; }
+      .contact-actions { flex-wrap: wrap; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Matthew Magnan, home">
+        <span class="brand-mark" aria-hidden="true">MM</span>
+        <span>Matthew Magnan</span>
+      </a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="availability"><span class="status-dot" aria-hidden="true"></span> Fourth-year student · UPEI</div>
+        <p class="eyebrow">Computer science · Business · Teamwork</p>
+        <h1>Matthew<br>Magnan<span>.</span></h1>
+        <p class="hero-description">I'm a fourth-year Computer Science major at UPEI, with the requirements for a Business Administration minor completed. I enjoy learning new tools and bringing a practical, detail-oriented approach to a team.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#contact">Let's connect <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="focus-card" aria-label="A few things about me">
+        <div class="focus-card-top">
+          <p class="focus-card-label">A little about me</p>
+          <h2>Curiosity meets<br>commitment.</h2>
+        </div>
+        <div class="focus-list">
+          <div class="focus-item"><span aria-hidden="true">01</span><span>85% academic average · Fall 2025</span></div>
+          <div class="focus-item"><span aria-hidden="true">02</span><span>UPEI Men's Basketball</span></div>
+          <div class="focus-item"><span aria-hidden="true">03</span><span>English · Japanese · French</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Selected work / 01—04</p>
+            <h2>Things I've built.</h2>
+          </div>
+          <p class="section-note">A few things I've been building, exploring, and learning from.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-reveal>
+            <div class="project-top"><span class="project-icon" aria-hidden="true">01</span><span class="project-index">PROJECT / 01</span></div>
+            <h3>Project One</h3>
+            <p>Replace this with a one- or two-sentence summary of the problem, your approach, and what you built.</p>
+            <div class="tags"><span class="tag">Your stack</span><span class="tag">Your tools</span></div>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-top"><span class="project-icon" aria-hidden="true">02</span><span class="project-index">PROJECT / 02</span></div>
+            <h3>Project Two</h3>
+            <p>Highlight a project that shows how you think, what you contributed, and what you learned along the way.</p>
+            <div class="tags"><span class="tag">Your stack</span><span class="tag">Your tools</span></div>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-top"><span class="project-icon" aria-hidden="true">03</span><span class="project-index">PROJECT / 03</span></div>
+            <h3>Project Three</h3>
+            <p>Give employers enough context to understand why this project matters and what makes it yours.</p>
+            <div class="tags"><span class="tag">Your stack</span><span class="tag">Your tools</span></div>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-top"><span class="project-icon" aria-hidden="true">04</span><span class="project-index">PROJECT / 04</span></div>
+            <h3>More coming soon</h3>
+            <p>Keep this space for your next idea. A small, finished project can say a lot about how you build.</p>
+            <div class="tags"><span class="tag">Always learning</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Work experience / 02</p>
+            <h2>Experience beyond the classroom.</h2>
+          </div>
+          <p class="section-note">Hands-on roles in inventory, construction, and residential renovation.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item" data-reveal>
+            <div class="experience-date">May – Aug 2025<br>Victoria, BC</div>
+            <div>
+              <h3>Lot Operations & Inventory Management Assistant</h3>
+              <p class="experience-company">Volkswagen</p>
+              <p class="experience-description">Maintained and updated vehicle and client databases.</p>
+            </div>
+          </article>
+          <article class="experience-item" data-reveal>
+            <div class="experience-date">May – Aug 2024<br>Victoria, BC</div>
+            <div>
+              <h3>Timber Framer</h3>
+              <p class="experience-company">Rumpel Construction</p>
+              <p class="experience-description">Assisted with construction duties on a large-scale high-rise project.</p>
+            </div>
+          </article>
+          <article class="experience-item" data-reveal>
+            <div class="experience-date">May 2023 – Aug 2025<br>Victoria, BC</div>
+            <div>
+              <h3>Residential Carpenter's Assistant</h3>
+              <p class="experience-company">Deluxe Property Services</p>
+              <p class="experience-description">Assisted with renovation projects in residential complexes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div data-reveal>
+          <p class="eyebrow">A little about me / 03</p>
+          <h2>Driven to learn.<br>Ready to contribute.</h2>
+          <div class="about-copy">
+            <p>I'm a fourth-year Computer Science major at the <strong>University of Prince Edward Island</strong>, and have completed the requirements for a minor in Business Administration, with an 82% average in relevant business courses.</p>
+            <p>Balancing university with the UPEI men's basketball team has strengthened my <strong>time management, teamwork, and commitment</strong> to doing good work.</p>
+            <p>Before UPEI, I graduated from Oak Bay High with honours and a 95% average, earned a Double-Dogwood Certificate, and co-led my team to back-to-back first-place provincial rankings.</p>
+            <p>I'm a native English speaker and fluent in Japanese and French.</p>
+          </div>
+        </div>
+        <div class="skills-panel" data-reveal>
+          <h3>Technical skills</h3>
+          <div class="skill-list">
+            <span class="skill">Java</span>
+            <span class="skill">Python</span>
+            <span class="skill">C</span>
+            <span class="skill">Linux Shell</span>
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">SQL</span>
+            <span class="skill">SQLite</span>
+          </div>
+          <p class="skills-note">Course highlights: 87% in Computer Science III (Java) and 85% in Programming Practices (C, Linux Shell). Web Development & Programming is in progress. Independent study includes Harvard CS50 courses in SQL and AI with Python.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap">
+        <div class="contact-box" data-reveal>
+          <div>
+            <p class="eyebrow">Have something in mind? / 04</p>
+            <h2>Let's make a connection.</h2>
+            <p>Interested in my work or have an opportunity to share? I'd love to hear from you.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:matthew.magnan.05@gmail.com">Email me <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://github.com/Matt-mgn" target="_blank" rel="noreferrer">GitHub profile <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Matthew Magnan</span>
+      <div class="footer-links">
+        <a href="#home">Back to top ↑</a>
+        <a href="https://github.com/Matt-mgn" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const progressBar = document.querySelector(".scroll-progress span");
+    const updateScrollProgress = () => {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      progressBar.style.transform = `scaleX(${Math.min(progress, 1)})`;
+    };
+
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+    updateScrollProgress();
+
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("js-ready");
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll("[data-reveal]").forEach((element) => revealObserver.observe(element));
+    }
+  </script>
+</body>
+</html>
