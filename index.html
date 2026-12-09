@@ -125,19 +125,26 @@
     .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .project-card {
       position: relative;
+      display: block;
       min-height: 250px;
       padding: 25px;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: var(--surface);
+      color: inherit;
       transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
     .project-card:hover { transform: translateY(-3px); border-color: #f1b18b; box-shadow: 0 12px 24px rgba(116, 61, 26, .07); }
+    .project-card:focus-visible { outline: 2px solid #b84300; outline-offset: 3px; }
     .project-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+    .project-card-preview .project-top { margin-bottom: 16px; }
+    .project-preview { display: block; width: 100%; height: 160px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; object-position: top; }
     .project-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid #f5dccc; border-radius: 9px; background: #fff4ed; color: #b84300; font: .9rem var(--mono); }
     .project-index { color: #718696; font: .7rem var(--mono); }
     .project-card h3 { margin: 0 0 9px; font-size: 1.13rem; font-weight: 600; letter-spacing: -.025em; }
     .project-card p { max-width: 440px; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+    .project-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 17px; color: #b84300; font-size: .78rem; font-weight: 650; }
+    .project-link:hover, .project-link:focus-visible { color: #7f2e00; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
     .tag { padding: 5px 8px; border: 1px solid #f4e3d8; border-radius: 5px; background: #fff9f5; color: #587080; font: .67rem var(--mono); }
 
@@ -299,30 +306,35 @@
           </div>
         </div>
         <div class="project-grid">
-          <article class="project-card" data-reveal>
+          <a class="project-card" data-reveal href="https://github.com/Matt-mgn/urban-growth" target="_blank" rel="noopener noreferrer" aria-label="View Urban Growth Project on GitHub">
             <div class="project-top"><span class="project-icon" aria-hidden="true">01</span><span class="project-index">PROJECT / 01</span></div>
-            <h3>Project One</h3>
-            <p>Replace this with a one- or two-sentence summary of the problem, your approach, and what you built.</p>
-            <div class="tags"><span class="tag">Your stack</span><span class="tag">Your tools</span></div>
-          </article>
-          <article class="project-card" data-reveal>
+            <h3>Urban Growth Project</h3>
+            <p>A project exploring how urban areas grow and change over time.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Jupyter Notebook</span></div>
+            <span class="project-link" aria-hidden="true">View on GitHub <span>↗</span></span>
+          </a>
+          <a class="project-card" data-reveal href="https://github.com/Matt-mgn/mcq-solver" target="_blank" rel="noopener noreferrer" aria-label="View Multiple Choice Question Solver on GitHub">
             <div class="project-top"><span class="project-icon" aria-hidden="true">02</span><span class="project-index">PROJECT / 02</span></div>
-            <h3>Project Two</h3>
-            <p>Highlight a project that shows how you think, what you contributed, and what you learned along the way.</p>
-            <div class="tags"><span class="tag">Your stack</span><span class="tag">Your tools</span></div>
-          </article>
-          <article class="project-card" data-reveal>
+            <h3>Multiple Choice Question Solver</h3>
+            <p>A tool designed to solve multiple-choice questions.</p>
+            <div class="tags"><span class="tag">Python</span></div>
+            <span class="project-link" aria-hidden="true">View on GitHub <span>↗</span></span>
+          </a>
+          <a class="project-card project-card-preview" data-reveal href="https://github.com/Matt-mgn/github-portfolio" target="_blank" rel="noopener noreferrer" aria-label="View Website Portfolio on GitHub">
             <div class="project-top"><span class="project-icon" aria-hidden="true">03</span><span class="project-index">PROJECT / 03</span></div>
-            <h3>Project Three</h3>
-            <p>Give employers enough context to understand why this project matters and what makes it yours.</p>
-            <div class="tags"><span class="tag">Your stack</span><span class="tag">Your tools</span></div>
-          </article>
-          <article class="project-card" data-reveal>
+            <img class="project-preview" src="images/portfolio-preview.png" alt="" width="1422" height="653" loading="lazy">
+            <h3>Website Portfolio</h3>
+            <p>A personal website presenting my projects, skills, and experience.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <span class="project-link" aria-hidden="true">View on GitHub <span>↗</span></span>
+          </a>
+          <a class="project-card" data-reveal href="https://github.com/Matt-mgn/image-to-ascii" target="_blank" rel="noopener noreferrer" aria-label="View Image-to-ASCII on GitHub">
             <div class="project-top"><span class="project-icon" aria-hidden="true">04</span><span class="project-index">PROJECT / 04</span></div>
-            <h3>More coming soon</h3>
-            <p>Keep this space for your next idea. A small, finished project can say a lot about how you build.</p>
-            <div class="tags"><span class="tag">Always learning</span></div>
-          </article>
+            <h3>Image-to-ASCII</h3>
+            <p>A Python program that converts images into ASCII art.</p>
+            <div class="tags"><span class="tag">Python</span></div>
+            <span class="project-link" aria-hidden="true">View on GitHub <span>↗</span></span>
+          </a>
         </div>
       </div>
     </section>
